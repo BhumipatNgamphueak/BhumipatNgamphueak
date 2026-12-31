@@ -6,7 +6,7 @@ I implement methods from papers, test them outside their training conditions, an
 
 **Interested in:** vision-language-action models, JEPA-style world models and robot learning.
 
-[![Unitree Go2 in MuJoCo: my transformer policy on the left, an MLP baseline on the right](assets/go2_mujoco_n10_vs_baseline.gif)](https://github.com/BhumipatNgamphueak/OpenTopic)
+[![Unitree Go2 in MuJoCo: my transformer policy on the left, an MLP baseline on the right](assets/go2_mujoco_n10_vs_baseline.gif)](https://github.com/BhumipatNgamphueak/locoformer-go2)
 
 *My LocoFormer implementation (left) and an MLP baseline (right) on a simulated Unitree Go2, with physics randomized twice as widely as in training. One example at 2× speed. The averages are in the table below.*
 
@@ -17,6 +17,10 @@ Ongoing research, in simulation. One flow-matching imitation-learning policy (Tr
 
 ### System identification for Sim2Real on a real Unitree B1
 Internship project in a team of three at VISTEC, following the [PACE paper](https://arxiv.org/abs/2509.06342). The team's pipeline goes from Isaac Lab to MuJoCo to the real robot. My part was the PACE step: finding motor parameters that make the simulated joints move like the real ones.
+
+![A real Unitree B1 hangs from a rig while its legs follow test commands](assets/b1_data_collection.gif)
+
+*Collecting data on the real B1: it hangs from a rig with its legs free while the joints follow a sine command.*
 
 - **Method:** with the robot hanging and its legs free, the joints follow chirp and sine commands. CMA-ES then fits armature, viscous and Coulomb friction, encoder bias and one shared delay, averaged over 30 random seeds. I checked the method between two simulators before using real data.
 - **Result:** fitted on two controller gain settings and tested on a third, the simulated joint positions matched the real ones with R² of 0.97 (hip), 0.98 (thigh) and 0.99 (calf), and errors of 6 to 13 mrad.
@@ -30,10 +34,10 @@ All in simulation. Each page gives the problem, the scope, my part, the results 
 
 | Project | What I did | Result | What it did not show |
 |---|---|---|---|
-| **[LocoFormer on Unitree Go2](https://github.com/BhumipatNgamphueak/OpenTopic)**<br>A transformer policy that remembers earlier trials | Own implementation, trained with PPO in Isaac Sim, tested zero-shot in MuJoCo | 46% survival against 33% for an MLP baseline, at 2× randomization (100 episodes each) | Survival did not clearly improve from trial to trial. One trained policy per method |
-| **[Teacher-student locomotion on Unitree Go2](https://github.com/BhumipatNgamphueak/cts_rma_project)**<br>RMA and CTS against a PPO baseline | Own implementation of all three, tested in two simulators | CTS survived most often in Isaac Lab with pushes: 86.7% against 73.3% | The order reversed in MuJoCo (73.3% against 90.0%). With 30 episodes each, neither gap is conclusive |
-| **[Language to robot motion](https://github.com/BhumipatNgamphueak/Flow_Matching_PhysicalAI)**<br>An LLM and flow matching in ROS 2 (team project) | Integrated my teammates' LLM planner and flow-matching generator, and created the hexapod's center-of-mass trajectory | Position goals passed 15 of 15 runs | Goals with a deadline passed only 5 of 15 |
-| **[Rotary inverted pendulum](https://github.com/BhumipatNgamphueak/single_inverted_pendulum)**<br>Energy swing-up and LQR in ROS 2 | Controller and simulation in Gazebo | Swings up and balances in simulation | No logged balance error or disturbance test |
+| **[LocoFormer on Unitree Go2](https://github.com/BhumipatNgamphueak/locoformer-go2)**<br>A transformer policy that remembers earlier trials | Own implementation, trained with PPO in Isaac Sim, tested zero-shot in MuJoCo | 46% survival against 33% for an MLP baseline, at 2× randomization (100 episodes each) | Survival did not clearly improve from trial to trial. One trained policy per method |
+| **[Teacher-student locomotion on Unitree Go2](https://github.com/BhumipatNgamphueak/teacher-student-locomotion-go2)**<br>RMA and CTS against a PPO baseline | Own implementation of all three, tested in two simulators | CTS survived most often in Isaac Lab with pushes: 86.7% against 73.3% | The order reversed in MuJoCo (73.3% against 90.0%). With 30 episodes each, neither gap is conclusive |
+| **[Language to robot motion](https://github.com/BhumipatNgamphueak/language-to-motion-flow-matching)**<br>An LLM and flow matching in ROS 2 (team project) | Integrated my teammates' LLM planner and flow-matching generator, and created the hexapod's center-of-mass trajectory | Position goals passed 15 of 15 runs | Goals with a deadline passed only 5 of 15 |
+| **[Rotary inverted pendulum](https://github.com/BhumipatNgamphueak/rotary-inverted-pendulum-ros2)**<br>Energy swing-up and LQR in ROS 2 | Controller and simulation in Gazebo | Swings up and balances in simulation, in 4.3 to 15.5 s over 3 trials | No logged balance error or disturbance test |
 
 ## Methods I built on
 
