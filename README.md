@@ -10,6 +10,17 @@ I implement methods from papers, test them outside their training conditions, an
 
 *My LocoFormer implementation (left) and an MLP baseline (right) on a simulated Unitree Go2, with physics randomized twice as widely as in training. One example at 2× speed. The averages are in the table below.*
 
+## Projects with public code
+
+All in simulation. Each page starts with a short summary.
+
+| Project | Main result | Limit |
+|---|---|---|
+| **[LocoFormer on Unitree Go2](https://github.com/BhumipatNgamphueak/locoformer-go2)**<br>Own implementation of a transformer policy that remembers earlier trials | 46% survival against 33% for an MLP baseline in unfamiliar physics (MuJoCo), with similar velocity error | Not conclusive (p = 0.08). No clear improvement from trial to trial |
+| **[Teacher-student locomotion on Unitree Go2](https://github.com/BhumipatNgamphueak/teacher-student-locomotion-go2)**<br>Own implementation of RMA and CTS, against a PPO baseline | CTS survived 86.7% against 73.3% for PPO in Isaac Lab with pushes, with lower velocity error | The order reversed in MuJoCo (73.3% against 90.0%). Neither gap is conclusive |
+| **[Language to robot motion](https://github.com/BhumipatNgamphueak/language-to-motion-flow-matching)**<br>LLM and flow matching in ROS 2. Team project, I did the ROS 2 integration and the hexapod's center-of-mass trajectory | Position goals passed 15 of 15 runs | Goals with a deadline passed only 5 of 15 |
+| **[Rotary inverted pendulum](https://github.com/BhumipatNgamphueak/rotary-inverted-pendulum-ros2)**<br>Energy swing-up and LQR in ROS 2 | Swings up in 4.3 to 15.5 s (3 trials), then balances | No logged balance error or disturbance test |
+
 ## Research
 
 ### OneStepLoco: one-step action prediction for multi-gait locomotion
@@ -31,22 +42,17 @@ flowchart LR
     F --> V["Test on a gain setting<br/>not used in the fit"]
 ```
 
-- **Method:** with the robot hanging and its legs free, the joints follow chirp and sine commands. CMA-ES then fits armature, viscous and Coulomb friction, encoder bias and one shared delay, averaged over 30 random seeds. I checked the method between two simulators before using real data.
-- **Result:** fitted on two controller gain settings and tested on a third, the simulated joint positions matched the real ones with R² of 0.97 (hip), 0.98 (thigh) and 0.99 (calf), and errors of 6 to 13 mrad.
-- **Limit:** the calf parameters were consistent across seeds, but the hip parameters varied widely, so a good trajectory match does not prove that each parameter is right.
+- **Result:** on a controller gain setting not used in the fit, the simulated joints matched the real ones with R² of 0.97 (hip), 0.98 (thigh) and 0.99 (calf), and errors of 6 to 13 mrad.
+- **Limit:** the hip parameters varied widely between seeds, so a good match does not prove that each parameter is right.
+
+<details>
+<summary><b>More on the method</b></summary>
+
+With the robot hanging and its legs free, the joints follow chirp and sine commands. CMA-ES then fits armature, viscous and Coulomb friction, encoder bias and one shared delay, averaged over 30 random seeds. I checked the method between two simulators before using real data. The fit used two controller gain settings, and the test used a third. The calf parameters were consistent across seeds.
+
+</details>
 
 The code belongs to the lab and is not public.
-
-## Projects with public code
-
-All in simulation. Each page gives the problem, the scope, my part, the results and the references.
-
-| Project | What I did | Result | What it did not show |
-|---|---|---|---|
-| **[LocoFormer on Unitree Go2](https://github.com/BhumipatNgamphueak/locoformer-go2)**<br>A transformer policy that remembers earlier trials | Own implementation, trained with PPO in Isaac Sim, tested zero-shot in MuJoCo | In MuJoCo at 2× randomization: 46% survival against 33% for an MLP baseline, with similar velocity error (0.270 and 0.259 m/s), 100 episodes each | Not conclusive (p = 0.08), and survival did not clearly improve from trial to trial. One trained policy per method |
-| **[Teacher-student locomotion on Unitree Go2](https://github.com/BhumipatNgamphueak/teacher-student-locomotion-go2)**<br>RMA and CTS against a PPO baseline | Own implementation of all three, tested in two simulators | At 2× randomization in Isaac Lab with pushes, CTS survived 86.7% against 73.3% for PPO, with lower velocity error (0.157 against 0.239 m/s) | The survival order reversed in MuJoCo (73.3% against 90.0%). With 30 episodes each, neither survival gap is conclusive |
-| **[Language to robot motion](https://github.com/BhumipatNgamphueak/language-to-motion-flow-matching)**<br>An LLM and flow matching in ROS 2 (team project) | Integrated my teammates' LLM planner and flow-matching generator, and created the hexapod's center-of-mass trajectory | Position goals passed 15 of 15 runs | Goals with a deadline passed only 5 of 15 |
-| **[Rotary inverted pendulum](https://github.com/BhumipatNgamphueak/rotary-inverted-pendulum-ros2)**<br>Energy swing-up and LQR in ROS 2 | Controller and simulation in Gazebo | Swings up and balances in simulation, in 4.3 to 15.5 s over 3 trials | No logged balance error or disturbance test |
 
 ## Methods I built on
 
