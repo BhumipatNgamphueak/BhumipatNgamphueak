@@ -8,12 +8,6 @@ I implement methods from papers, test them outside their training conditions, an
 
 ## Selected work
 
-### [LocoFormer-style in-context policy on Unitree Go2](https://github.com/BhumipatNgamphueak/OpenTopic)
-My implementation, following the LocoFormer paper: a transformer policy that keeps its memory across trials. Trained with PPO in Isaac Sim and tested zero-shot in MuJoCo, where the best version kept 46% survival against 33% for an MLP baseline under randomization twice as wide as in training (100 episodes each, one trained policy per method). Survival did not clearly improve from trial to trial, so the evidence for in-context adaptation is weak.
-
-### [Teacher-student locomotion on Unitree Go2](https://github.com/BhumipatNgamphueak/cts_rma_project)
-A comparison of a PPO baseline, RMA and CTS in Isaac Lab, then in MuJoCo. CTS survived most often in Isaac Lab with pushes (86.7% against 73.3% for the baseline), but the order reversed in MuJoCo (73.3% against 90.0%). With 30 episodes per condition, neither gap is conclusive.
-
 ### OneStepLoco: one-step action prediction for multi-gait locomotion
 Ongoing research, in simulation. One flow-matching imitation-learning policy (Transformer, PyTorch) for multiple gaits that needs 1 network call per action prediction, against 10 for the team's DiffuseLoco-style baseline (3.5 ms against 34.9 ms on an RTX 2080 Ti). The code is not public.
 
@@ -25,6 +19,12 @@ Internship project in a team of three at VISTEC, following the [PACE paper](http
 - **Limit:** the calf parameters were consistent across seeds, but the hip parameters varied widely, so a good trajectory match does not prove that each parameter is right.
 
 The code belongs to the lab and is not public.
+
+### [LocoFormer-style in-context policy on Unitree Go2](https://github.com/BhumipatNgamphueak/OpenTopic)
+My implementation, following the LocoFormer paper: a transformer policy that keeps its memory across trials. Trained with PPO in Isaac Sim and tested zero-shot in MuJoCo, where the best version kept 46% survival against 33% for an MLP baseline under randomization twice as wide as in training (100 episodes each, one trained policy per method). Survival did not clearly improve from trial to trial, so the evidence for in-context adaptation is weak.
+
+### [Teacher-student locomotion on Unitree Go2](https://github.com/BhumipatNgamphueak/cts_rma_project)
+A comparison of a PPO baseline, RMA and CTS in Isaac Lab, then in MuJoCo. CTS survived most often in Isaac Lab with pushes (86.7% against 73.3% for the baseline), but the order reversed in MuJoCo (73.3% against 90.0%). With 30 episodes per condition, neither gap is conclusive.
 
 ### [Language to motion with an LLM and flow matching](https://github.com/BhumipatNgamphueak/Flow_Matching_PhysicalAI)
 Team project in ROS 2: a typed command becomes a goal, then a trajectory, in a 2D simulator. I integrated my teammates' LLM planner and flow-matching generator, and created the center-of-mass trajectory for a hexapod. In testing, position goals passed 15 of 15 runs, while goals with a deadline passed only 5 of 15.
