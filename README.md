@@ -27,7 +27,7 @@ Internship project in a team of three at VISTEC, following the [PACE paper](http
 The code belongs to the lab and is not public.
 
 ### [Language to motion with an LLM and flow matching](https://github.com/BhumipatNgamphueak/Flow_Matching_PhysicalAI)
-Team project in ROS 2: a typed command becomes a goal, then a trajectory, in a 2D simulator. I integrated my teammates' LLM planner and flow-matching generator, and created the center-of-mass trajectory for a hexapod. 48 of 75 test runs passed; position goals passed 15 of 15, while goals with a deadline passed 5 of 15.
+Team project in ROS 2: a typed command becomes a goal, then a trajectory, in a 2D simulator. I integrated my teammates' LLM planner and flow-matching generator, and created the center-of-mass trajectory for a hexapod. In testing, position goals passed 15 of 15 runs, while goals with a deadline passed only 5 of 15.
 
 ## Methods I built on
 
